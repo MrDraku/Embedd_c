@@ -1,0 +1,34 @@
+
+# Compiled executable
+controller
+
+# Object files
+*.o
+
+# Debug and build output
+*.out
+
+# Debug symbols
+*.dSYM/
+
+# macOS system files
+.DS_Store
+.AppleDouble
+
+# Editor settings
+.vscode/
+*.o
+*.dSYM/
+.DS_Store
+**/test
+**/bit_pack
+**/bit_practice
+**/ptr_practice
+**/array_ptr
+**/gpio_struct
+**/ring_buffer
+EOF
+#frimware build files
+*.elf
+*.bin
+*.map 
