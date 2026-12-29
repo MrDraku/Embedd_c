@@ -1,7 +1,7 @@
 CC = arm-none-eabi-gcc
 
-CFLAGS = -mcpu=cortex-m3 -mthumb
-LDFLAGS = -nostdlib -Wl,-T,linker/stm32f103.ld
+CFLAGS = -mcpu=cortex-m4 -mthumb -mfpu=fpv4-sp-d16 -mfloat-abi=hard 
+LDFLAGS = -nostdlib -Wl,-T,linker/stm32f446re.ld
 
 all : firmware.elf
 

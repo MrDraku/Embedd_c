@@ -1,7 +1,8 @@
 @ /* comments we use (@ & /* */ )
 
 .syntax unified 
-.cpu cortex-m3
+.cpu cortex-m4
+.fpu fpv4-sp-d16
 .thumb 
 
 .global Reset_Handler  @ symbel defined in assembly, used by another file , so that linker can  resolve reffer
@@ -15,6 +16,20 @@
 .type Reset_Handler, %function 
 
 Reset_Handler :
+
+@Enable FPU accces 
+ldr r0, = 0xE000ED88
+ldr r1, [r0]                        @ r1 -> CPACR 
+ldr r2, = (0xF << 20 )              @ mask r2 
+orr r1,r1,r2                        @ or r1 |= r2 => r1 (CPACR)
+str r1 , [r0]                       @ write reg(CPACR) -> memory
+
+@barreir instuctions (DBS & ISB )
+dsb                             @ Ensure previous mem operation complete
+isb                             @ sync instruction exection with updated processor configuration
+
+
+
 
  @ .data initialization
  ldr r0, =_sidata
@@ -49,7 +64,8 @@ Reset_Handler :
   .size Reset_Handler, .-Reset_Handler
 
 
-@ .cpu cortext -m3     -> Specifies the target CPU 
+@ .cpu cortext -m4     -> Specifies the target CPU 
+@ .fpu fpv4-sp-d16     ->identifies the cortext-m4F floating_point unit 
 @ .thumb               -> Uses Thumb instructions section
 @.global               -> Makes a symbel visible to the limker 
 @.section .isr_vector  -> Create the vector table section 
